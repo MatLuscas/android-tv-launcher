@@ -84,6 +84,27 @@ Tracker filtert.
 | `PRIVATE_DNS=off` | die DNS-Einstellung nicht ändern |
 | `INPUT_KEY_SERVICE=1` | die Eingabetaste der Fernbedienung öffnet das Eingänge-Menü |
 
+## AirPlay
+
+Freiwillig. Den Empfänger liefert eine eigene App, [android-airplay-server](https://github.com/jqssun/android-airplay-server)
+(GPL-3). Ihr Code liegt nicht in diesem Repo: Das Skript lädt ihn, wendet `remote-control.patch` an, baut die App und
+installiert sie auf dem Fernseher. Der Patch sorgt dafür, dass der Launcher sie ein- und ausschalten kann.
+
+```bash
+sdkmanager --sdk_root=$HOME/Library/Android/sdk "platforms;android-37" "ndk;27.0.12077973" "cmake;3.22.1"
+```
+
+```bash
+cd airplay && TV_HOST=192.168.1.50 AIRPLAY_NAME="Fernseher" ./build-and-install.sh
+```
+
+`AIRPLAY_NAME` ist der Name, unter dem der Fernseher am iPhone erscheint. Launcher und Empfänger müssen mit demselben
+Schlüssel signiert sein, also am selben Rechner bauen.
+
+Danach steht in der Netzwerkkarte ein Schalter für AirPlay. Ist er an, am iPhone „Bildschirmsynchronisierung“ und den
+Fernseher wählen. Der Empfänger schaltet sich drei Minuten nach dem Spiegeln wieder aus, ohne Verbindung nach zehn
+Minuten.
+
 ## Aufräumen und rückgängig machen
 
 ```bash

@@ -36,6 +36,7 @@ Die Screenshots kommen aus einem Emulator, Namen, Ort und Termine sind erfunden.
 - **Saugroboter:** Während er fährt, lässt er sich vom Sofa aus anhalten oder zur Station schicken. Bleibt er stecken, steht der Grund auf dem Fernseher.
 - **Wetter und Müll:** Vorhersage und amtliche Warnungen des DWD. Am Abend vor der Abholung erinnert eine Karte an die Tonne.
 - **Musik und Video:** laufender Titel mit Cover und Steuerung, dazu ein Bildschirmschoner mit Uhr und Fotos. Ein länger pausierter Film bekommt einen Pausebildschirm.
+- **AirPlay:** iPhone, iPad oder Mac auf den Fernseher spiegeln. Den Empfänger schaltet man in der Netzwerkkarte ein, nach dem Spiegeln geht er von selbst wieder aus.
 - **Alles mit der Fernbedienung:** Netzwerk mit Speedtest, HDMI-Eingänge, Hintergrund, Nachtmodus und jede Automation einzeln schaltbar.
 - **Aufräumen:** Skripte schalten vorinstallierte Dienste des Fernsehers ab und auf Wunsch wieder ein. Auf dem Philips gibt das rund 160 MB Arbeitsspeicher frei.
 
