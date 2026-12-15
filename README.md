@@ -94,7 +94,7 @@ airplay/      Build-Skript und Anpassung für einen AirPlay-Empfänger
 
 ## Grundlage und Lizenz
 
-Der Launcher baut auf [CleanYourTV](https://github.com/Gathin23/cleanyourtv) und [CleanXiaomiTV](https://github.com/majnioui/CleanXiaomiTV) auf. Beide stehen unter der MIT-Lizenz, dieses Projekt auch, siehe [LICENSE](LICENSE). Alle Quellen stehen in [NOTICE.md](NOTICE.md).
+Der Launcher baut auf [CleanYourTV](https://github.com/Gathin23/cleanyourtv) und [CleanXiaomiTV](https://github.com/majnioui/CleanXiaomiTV) auf. Beide stehen unter der MIT-Lizenz, dieses Projekt auch, siehe [LICENSE](LICENSE). Ausnahme ist der Patch für den AirPlay-Empfänger in `airplay/`: Er ändert ein GPL-3-Projekt und steht deshalb selbst unter [GPL-3](airplay/LICENSE). Alle Quellen stehen in [NOTICE.md](NOTICE.md).
 
 ---
 

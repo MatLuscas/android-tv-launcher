@@ -1,3 +1,10 @@
+Remote control for android-airplay-server: lets the launcher start, stop and query the receiver, which switches
+itself off again when nobody uses it.
+
+Original: https://github.com/jqssun/android-airplay-server, tag v0.0.33
+(commit e347ee51ff3cb164d6e758496a428e3ab9b1df02), by jqssun, based on UxPlay. License: GPL-3.0.
+Modified on 2026-10-20 by MatLuscas. The changes in this patch are under the GPL-3.0 too, see LICENSE in this folder.
+
 diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
 index bfe06e7..7aafa93 100644
 --- a/app/src/main/AndroidManifest.xml
