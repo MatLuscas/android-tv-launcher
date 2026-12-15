@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A wheelie bin (lid with handle, tapered body, wheel); tinted with the bin's colour in Waste.icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M9.5,2.5h5v1.6h-5z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M3.6,4.6h16.8a0.6,0.6 0,0 1,0.6 0.6v1.6a0.6,0.6 0,0 1,-0.6 0.6H3.6a0.6,0.6 0,0 1,-0.6 -0.6V5.2a0.6,0.6 0,0 1,0.6 -0.6z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M5,8.2h14l-1.15,11.6a1.2,1.2 0,0 1,-1.2 1.1H7.35a1.2,1.2 0,0 1,-1.2 -1.1z" />
+</vector>

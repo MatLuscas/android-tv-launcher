@@ -1,0 +1,29 @@
+# Local only: backups and screenshots of the TV, old copies, snapshots with signing keys
+_archive/
+backup/
+/screenshots/
+snapshots/
+
+# ADB client: its private key and the Python venv
+tools/adbkey/
+tools/venv/
+tools/__pycache__/
+
+# Android build
+launcher/.gradle/
+launcher/**/build/
+launcher/local.properties
+*.apk
+*.keystore
+
+# The TV's address
+.tv_host
+
+# Home Assistant address and access token (template: launcher/homeassistant.example.json)
+launcher/homeassistant.json
+
+.DS_Store
+.idea/
+
+# Your own names, birthdays, waste calendar and weather place (override config.xml, see README)
+launcher/local/

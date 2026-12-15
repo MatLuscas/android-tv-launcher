@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The greeting line above the clock (Greetings.java). {n} is the names from config.xml (greeting_names).
+  greeting_lines: short lines that take turns with the time-of-day greeting; a "morgen:", "tag:", "abend:" or
+  "nacht:" prefix keeps a line to that time of day. Keep them short: the line is one row in capitals.
+  birthdays: "Name|yyyy-MM-dd"; your own go in launcher/local (see docs/einrichtung.md). German only on purpose.
+-->
+<resources>
+    <!-- e.g. <item>Anna|1990-04-12</item> -->
+    <string-array name="birthdays" translatable="false" />
+
+    <string-array name="greeting_lines" translatable="false">
+        <item>Na, {n}? 20 Minuten aussuchen, 5 Minuten gucken?</item>
+        <item>Die Fernbedienung ist garantiert in der Sofaritze</item>
+        <item>Wer zuerst „noch eine Folge“ sagt, holt die Snacks</item>
+        <item>„Schaut ihr noch?“ Wir urteilen nicht</item>
+        <item>Heute: Couch. Morgen: auch Couch.</item>
+        <item>„Ein Film geht noch“, sagte man vor drei Filmen</item>
+        <item>Kurz reinschauen. Berühmte letzte Worte.</item>
+        <item>Die Couch hat euch vermisst, {n}</item>
+        <item>Snacks? Check. Decke? Check. Plan? Keiner.</item>
+        <item>Popcorn zählt als Gemüse. Irgendwie.</item>
+        <item>Abspann ist was für Leute mit viel Geduld</item>
+        <item>Sport gemacht? Zählt Daumen-Training?</item>
+        <item>morgen:Erst Kaffee, dann reden ☕</item>
+        <item>morgen:Morgenmuffel-Modus: aktiv</item>
+        <item>morgen:Guten Morgen, {n}! Augen schon auf?</item>
+        <item>tag:Mittagspause oder Serienpause? Beides!</item>
+        <item>tag:Hallo {n}, schön, dass ihr reinschaut</item>
+        <item>abend:Feierabend! Endlich Zeit für nichts</item>
+        <item>abend:Decke, Snacks, Fernbedienung: Mission bereit</item>
+        <item>abend:Licht dimmen, Ton an 🎬</item>
+        <item>abend:Guten Abend, {n}. Was darf es heute sein?</item>
+        <item>nacht:Eine Folge noch. Okay, zwei. Okay, Staffelfinale.</item>
+        <item>nacht:Morgen ist auch noch ein Tag. Und eine Folge.</item>
+        <item>nacht:Gute Nacht, {n} 🌙</item>
+        <item>Schön, dass ihr da seid, {n}</item>
+        <item>Na, {n}? Was läuft heute?</item>
+        <item>Noch eine Folge? Ihr wisst, wie das endet.</item>
+        <item>Die Fernbedienung ist da, wo ihr zuletzt gesucht habt</item>
+        <item>Abspann überspringen ist auch eine Lebenseinstellung</item>
+        <item>Spoiler-Alarm: Es wird gemütlich</item>
+        <item>Zu viele Serien, zu wenig Abende</item>
+        <item>Wer die Fernbedienung hat, hat die Macht</item>
+        <item>Der Lieblingsplatz auf dem Sofa ist noch frei</item>
+        <item>morgen:Erst Kaffee, dann Serien ☕</item>
+        <item>tag:Kleine Pause gefällig, {n}?</item>
+        <item>abend:Bereit für einen gemütlichen Abend, {n}?</item>
+        <item>abend:Licht aus, Film ab 🎬</item>
+        <item>abend:Decke, Sofa, los geht\'s</item>
+        <item>nacht:Nur noch eine Folge, dann ist Schluss. Versprochen.</item>
+        <item>nacht:Gute Nacht, {n}. Morgen geht\'s weiter 🌙</item>
+    </string-array>
+
+    <string name="greet_birthday" translatable="false">Alles Gute zum %1$d. Geburtstag, %2$s! 🎉</string>
+    <string name="greet_birthday_tomorrow" translatable="false">Psst … morgen hat %1$s Geburtstag 🎁</string>
+    <string name="greet_newyear" translatable="false">Frohes neues Jahr, {n}! 🎆</string>
+    <string name="greet_valentine" translatable="false">Happy Valentinstag, {n} ❤️</string>
+    <string name="greet_carnival" translatable="false">Schönen Karneval, {n}! 🎉</string>
+    <string name="greet_goodfriday" translatable="false">Ruhigen Karfreitag, {n}</string>
+    <string name="greet_easter" translatable="false">Frohe Ostern, {n}! 🐣</string>
+    <string name="greet_mayday" translatable="false">Schönen 1. Mai, {n} 🌷</string>
+    <string name="greet_ascension" translatable="false">Schönen Feiertag, {n}</string>
+    <string name="greet_pentecost" translatable="false">Frohe Pfingsten, {n}</string>
+    <string name="greet_corpuschristi" translatable="false">Schönen Feiertag, {n}</string>
+    <string name="greet_unity" translatable="false">Schönen Tag der Deutschen Einheit, {n}</string>
+    <string name="greet_halloween" translatable="false">Happy Halloween, {n} 🎃</string>
+    <string name="greet_allsaints" translatable="false">Schönen Feiertag, {n}</string>
+    <string name="greet_nikolaus" translatable="false">Frohen Nikolaus, {n}! 🎅</string>
+    <string name="greet_advent1" translatable="false">Schönen 1. Advent, {n} 🕯️</string>
+    <string name="greet_advent2" translatable="false">Schönen 2. Advent, {n} 🕯️🕯️</string>
+    <string name="greet_advent3" translatable="false">Schönen 3. Advent, {n} 🕯️</string>
+    <string name="greet_advent4" translatable="false">Schönen 4. Advent, {n} 🕯️</string>
+    <string name="greet_christmas" translatable="false">Frohe Weihnachten, {n}! 🎄</string>
+    <string name="greet_silvester" translatable="false">Guten Rutsch, {n}! 🥂</string>
+
+    <string name="greet_friday" translatable="false">Freitag, {n}! Wochenende eingeläutet 🍿</string>
+    <string name="greet_saturday" translatable="false">Schönes Wochenende, {n}</string>
+    <string name="greet_sunday" translatable="false">Sonntag: offiziell Sofatag</string>
+    <string name="greet_monday" translatable="false">Montag. Tapfer bleiben, {n}</string>
+    <string name="greet_rain" translatable="false">Regen draußen, Couch drinnen: passt ☔</string>
+    <string name="greet_snow" translatable="false">Es schneit! Kakao-Pflicht ❄️</string>
+    <string name="greet_cold" translatable="false">%1$d° draußen. Decke an!</string>
+    <string name="greet_sunny" translatable="false">%1$d° und Sonne. Der Balkon ruft ☀️</string>
+</resources>

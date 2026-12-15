@@ -1,0 +1,158 @@
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index bfe06e7..7aafa93 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -22,6 +22,11 @@
+     <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+     <uses-feature android:name="android.hardware.telephony" android:required="false" />
+ 
++    <!-- Lets the home screen (signed with the same key) start and stop the receiver: RemoteReceiver. -->
++    <permission
++        android:name="io.github.jqssun.airplay.permission.REMOTE"
++        android:protectionLevel="signature" />
++
+     <application
+         android:name=".AirPlayApp"
+         android:allowBackup="false"
+@@ -61,6 +66,17 @@
+             </intent-filter>
+         </receiver>
+ 
++        <receiver
++            android:name=".RemoteReceiver"
++            android:exported="true"
++            android:permission="io.github.jqssun.airplay.permission.REMOTE">
++            <intent-filter>
++                <action android:name="io.github.jqssun.airplay.REMOTE_START" />
++                <action android:name="io.github.jqssun.airplay.REMOTE_STOP" />
++                <action android:name="io.github.jqssun.airplay.REMOTE_STATUS" />
++            </intent-filter>
++        </receiver>
++
+         <receiver
+             android:name=".SettingsReceiver"
+             android:exported="true"
+diff --git a/app/src/main/kotlin/io/github/jqssun/airplay/RemoteReceiver.kt b/app/src/main/kotlin/io/github/jqssun/airplay/RemoteReceiver.kt
+new file mode 100644
+index 0000000..f6c5aaa
+--- /dev/null
++++ b/app/src/main/kotlin/io/github/jqssun/airplay/RemoteReceiver.kt
+@@ -0,0 +1,35 @@
++package io.github.jqssun.airplay
++
++import android.content.BroadcastReceiver
++import android.content.Context
++import android.content.Intent
++import androidx.core.content.ContextCompat
++import io.github.jqssun.airplay.service.AirPlayService
++
++/**
++ * Lets the home screen switch the receiver on and off without opening the app. Protected by a
++ * signature permission, so only apps signed with the same key can send to it. The result data of
++ * every broadcast is the state afterwards as far as known: "running" or "stopped".
++ */
++class RemoteReceiver : BroadcastReceiver() {
++    override fun onReceive(context: Context, intent: Intent) {
++        when (intent.action) {
++            ACTION_START -> if (!AirPlayService.running) {
++                ContextCompat.startForegroundService(context, Intent(context, AirPlayService::class.java)
++                    .setAction(AirPlayService.ACTION_START_SERVER)
++                    .putExtra(AirPlayService.EXTRA_REMOTE, true))
++            }
++            ACTION_STOP -> if (AirPlayService.running) {
++                context.startService(Intent(context, AirPlayService::class.java)
++                    .setAction(AirPlayService.ACTION_STOP_SERVER))
++            }
++        }
++        resultData = if (AirPlayService.running) "running" else "stopped"
++    }
++
++    companion object {
++        const val ACTION_START = "io.github.jqssun.airplay.REMOTE_START"
++        const val ACTION_STOP = "io.github.jqssun.airplay.REMOTE_STOP"
++        const val ACTION_STATUS = "io.github.jqssun.airplay.REMOTE_STATUS"
++    }
++}
+diff --git a/app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt b/app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt
+index 7dfdabc..0bc8676 100644
+--- a/app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt
++++ b/app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt
+@@ -329,6 +329,9 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
+                 )
+             }
+         }
++        lifecycleScope.launch {
++            _serverState.collect { running = it == ServerState.RUNNING }
++        }
+         lifecycleScope.launch {
+             prefs.audioConfigFlow()
+                 .debounce(AUDIO_CONFIG_DEBOUNCE_MS)
+@@ -347,10 +350,29 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
+             promoteToForeground()
+             _startServer(ensureServiceStarted = false)
+             if (_serverState.value != ServerState.RUNNING) stopSelf(startId)
++            else if (intent.getBooleanExtra(EXTRA_REMOTE, false)) {
++                // Started from the launcher: switch off again once nobody uses it.
++                remoteStarted = true
++                if (_connectionCount.value == 0) _scheduleIdleStop(REMOTE_IDLE_MS)
++            }
++        } else if (intent?.action == ACTION_STOP_SERVER) {
++            if (_serverState.value == ServerState.RUNNING) stopServer() else stopSelf(startId)
+         }
+         return START_NOT_STICKY
+     }
+ 
++    /** Set when the launcher started the server; it then stops after REMOTE_IDLE_MS / REMOTE_AFTER_SESSION_MS idle. */
++    private var remoteStarted = false
++    private val idleHandler = Handler(Looper.getMainLooper())
++    private val idleStop = Runnable {
++        if (remoteStarted && _connectionCount.value == 0 && _serverState.value == ServerState.RUNNING) stopServer()
++    }
++
++    private fun _scheduleIdleStop(delayMs: Long) {
++        idleHandler.removeCallbacks(idleStop)
++        idleHandler.postDelayed(idleStop, delayMs)
++    }
++
+     fun startServer() {
+         _startServer(ensureServiceStarted = true)
+     }
+@@ -515,6 +537,8 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
+     }
+ 
+     fun stopServer() {
++        idleHandler.removeCallbacks(idleStop)
++        remoteStarted = false
+         _shutdown()
+         stopForeground(STOP_FOREGROUND_REMOVE)
+         foregroundStarted = false
+@@ -750,6 +774,7 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
+     }
+ 
+     override fun onConnectionInit() {
++        idleHandler.removeCallbacks(idleStop)
+         val firstConnection = _connectionCount.value == 0
+         _connectionCount.value++
+         log("Client connected (${_connectionCount.value})")
+@@ -764,6 +789,7 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
+     override fun onConnectionDestroy() {
+         _connectionCount.value = (_connectionCount.value - 1).coerceAtLeast(0)
+         if (_connectionCount.value == 0) {
++            if (remoteStarted) _scheduleIdleStop(REMOTE_AFTER_SESSION_MS)
+             // clients may drop without POST /stop; must run before the poll-state reset
+             _endVideoPlayback("AirPlay Video stopped (disconnect)")
+             // last client gone: release audio output devices to save power
+@@ -1153,6 +1179,13 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
+         const val ACTION_NEXT = "io.github.jqssun.airplay.NEXT"
+         const val ACTION_PREV = "io.github.jqssun.airplay.PREV"
+         const val ACTION_START_SERVER = "io.github.jqssun.airplay.START_SERVER"
++        const val ACTION_STOP_SERVER = "io.github.jqssun.airplay.STOP_SERVER"
++        /** Extra on ACTION_START_SERVER: started by RemoteReceiver (the launcher), stop again when idle. */
++        const val EXTRA_REMOTE = "remote"
++        private const val REMOTE_IDLE_MS = 10 * 60_000L
++        private const val REMOTE_AFTER_SESSION_MS = 3 * 60_000L
++        /** Whether the server is up, for RemoteReceiver's status answer. */
++        @Volatile var running = false
+         // shared with dpad/double-tap seeks
+         const val VIDEO_SEEK_STEP_MS = 10_000L
+         const val VIDEO_POLL_PENDING_TIMEOUT_MS = 3_000L

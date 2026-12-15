@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Launcher configuration. Edit this file (or put your own values in launcher/local), then run
+  launcher/build-and-install.sh. Package names: on the TV run `pm list packages` (tools/tv.py 'pm list packages').
+-->
+<resources>
+    <!-- Names after the greeting: "Guten Morgen, Anna &amp; Ben". Empty: the greeting alone.
+         Your own values for this and the other personal settings belong in launcher/local (see docs/einrichtung.md). -->
+    <string name="greeting_names" translatable="false"></string>
+    <!-- Hours each landscape photo stays behind the home screen before the next one (0 = one per day). -->
+    <integer name="photo_rotate_hours">2</integer>
+    <!-- Pause screen: the clock and photo screen over a video paused this many minutes (0 = off). Any key returns. -->
+    <integer name="pause_screen_min">2</integer>
+    <!-- Minutes without a key before the screensaver starts; the launcher keeps it so after every boot (0 = leave it). -->
+    <integer name="screensaver_min">2</integer>
+    <string-array name="pause_screen_apps" translatable="false">
+        <item>com.netflix.ninja</item>
+        <item>com.google.android.youtube.tv</item>
+        <item>com.disney.disneyplus</item>
+        <item>com.amazon.amazonvideo.livingroom</item>
+        <item>com.zdf.android.mediathek</item>
+        <item>de.swr.avp.ard.tv</item>
+        <item>de.prosiebensat1digital.seventv</item>
+        <item>de.telekom.magentatv.tv</item>
+    </string-array>
+    <!-- Waste collection: the address of your town's iCal calendar ("{year}" in it stands for the year), and the
+         place or street named on its card. An empty address hides it. -->
+    <string name="waste_ical_url" translatable="false"></string>
+    <string name="waste_place" translatable="false"></string>
+    <!-- The evening reminder over other apps: not before this hour, and this many minutes after the TV came on. -->
+    <integer name="waste_reminder_hour">17</integer>
+    <!-- From this hour on, today's pickups count as done and the line shows the next ones. -->
+    <integer name="waste_today_until_hour">10</integer>
+    <integer name="waste_reminder_delay_min">7</integer>
+    <!-- Up to this many days before a pickup the line shows its day ("heute", "morgen", "Fr."); further off just
+         the bin, and OK on it tells the date. -->
+    <integer name="waste_date_days">2</integer>
+    <!-- The remote's Rakuten TV button opens this app instead (empty: the button does nothing). -->
+    <string name="app_key_rakuten" translatable="false">com.google.android.youtube.tv</string>
+    <!-- Night mode (darker photo and screensaver) runs from sunset to sunrise; these hours only until the first
+         forecast has brought the sun times. The photo menu switches it to automatic, on or off. -->
+    <integer name="night_start_hour">21</integer>
+    <integer name="night_end_hour">6</integer>
+    <!-- Where the background photo was taken and who took it, under the top buttons. -->
+    <bool name="photo_caption">false</bool>
+    <!-- The launcher's name in the TV's app list and home picker; the same in every language. -->
+    <string name="launcher_name" translatable="false">CustomHome Launcher</string>
+
+
+    <!-- Apps pinned to the dock row at the bottom, in this order. Missing apps are skipped, so the list may be
+         longer than the row. -->
+    <string-array name="dock_apps">
+        <item>com.netflix.ninja</item>
+        <item>com.google.android.youtube.tv</item>
+        <item>com.disney.disneyplus</item>
+        <item>com.amazon.amazonvideo.livingroom</item>
+    </string-array>
+
+    <!-- Apps never shown as tiles (e.g. the Live TV app, which the Inputs menu already covers). -->
+    <string-array name="hidden_apps">
+        <item>com.phorus.playfi.tv</item>
+        <item>org.droidtv.eum</item>            <!-- "Wie Sie..." help videos; hide only, never disable -->
+        <item>org.droidtv.contentexplorer</item> <!-- Medien (USB) -->
+        <item>io.github.jqssun.airplay</item>   <!-- AirPlay: switched on from the Wi-Fi card -->
+        <item>com.vewd.core.browserui</item>    <!-- Webbrowser; the TV needs it for HbbTV, so hide only -->
+    </string-array>
+
+    <!-- The TV's Live TV / tuner app, offered at the end of the Inputs menu. Leave empty to omit. -->
+    <string name="live_tv_package" translatable="false">org.droidtv.playtv</string>
+
+    <!-- Live TV opened on this source instead of the last one (the Fernsehen tile and Inputs > Live TV).
+         Philips: content://android.media.tv/channel/0?default=true&tuner=sat (satellite), tuner=ter/cab for
+         antenna and cable, as the Sources menu sends it. Empty: the Live TV app as it is. -->
+    <string name="live_tv_uri" translatable="false">content://android.media.tv/channel/0?default=true&amp;tuner=sat</string>
+    <!-- Photos of the day from Bing behind the Clock screensaver, a new one every minute, kept on the TV
+         for offline use. false: the dark glow only, and the screensaver makes no network requests besides
+         the weather. -->
+    <bool name="dream_photos">true</bool>
+    <!-- While a music app (Spotify, ...) plays or is paused: the now playing card above the dock and the song on the Clock screensaver. Needs notification access,
+         which the install script grants. -->
+    <bool name="now_playing">true</bool>
+    <!-- Today's photo of the day (Bing, the same as the screensaver) behind the home screen, with glass
+         buttons and dock over it. false: the plain background. -->
+    <bool name="home_photo">true</bool>
+    <!-- Weather above the date, from Open-Meteo (free, no account or key; only these coordinates are
+         sent). Leave the latitude empty to hide it. -->
+    <string name="weather_latitude" translatable="false">52.5200</string>
+    <string name="weather_longitude" translatable="false">13.4050</string>
+    <string name="weather_place" translatable="false">Berlin</string>
+    <!-- Grid rows left visible under the dock on the home screen. 0 = dock sits at the very bottom. -->
+    <integer name="rows_below_dock">0</integer>
+
+    <!-- Dock slots. Tiles are 180dp wide at 4 and shrink to fit from 5 up (about 144dp at 5, 117dp at 6 on a
+         1080p TV). -->
+    <integer name="columns">4</integer>
+    <!-- Tiles per row in the grid below the dock. More than columns gives smaller grid tiles. -->
+    <integer name="grid_columns">5</integer>
+
+    <!-- Home Assistant (alerts, scenes while watching, the robot vacuum's card): not here but in
+         launcher/homeassistant.json, which holds the access token and stays out of git. See docs/einrichtung.md. -->
+</resources>

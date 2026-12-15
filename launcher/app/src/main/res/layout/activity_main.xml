@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF000000">
+
+    <!-- Today's photo of the day behind everything (home_photo); its scrim is baked into the bitmap. -->
+    <ImageView
+        android:id="@+id/homePhoto"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:alpha="0"
+        android:importantForAccessibility="no" />
+
+    <!-- Top shelf: the focused dock app's name, positioned above the dock in code. -->
+    <TextView
+        android:id="@+id/heroName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="68dp"
+        android:alpha="0"
+        android:textColor="#FFFFFFFF"
+        android:textSize="32sp"
+        android:fontFamily="@font/outfit"
+        android:fontVariationSettings="'wght' 300"
+        android:letterSpacing="-0.02"
+        android:includeFontPadding="false"
+        android:singleLine="true" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="56dp"
+        android:paddingEnd="56dp"
+        android:paddingTop="26dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:id="@+id/leftBlock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_toStartOf="@+id/topButtons"
+                android:layout_marginEnd="16dp"
+                android:orientation="vertical">
+
+                <!-- The header texts use gravity left, not start: the launcher lays out left to right
+                     (no supportsRtl), and with start a right-to-left script such as Arabic would move to the
+                     right edge of these full-width lines instead of staying under the clock. -->
+                <TextView
+                    android:id="@+id/greeting"
+                            android:shadowColor="#B3000000"
+                            android:shadowRadius="8"
+                            android:shadowDy="1"
+                    android:gravity="left"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:layout_marginStart="1dp"
+                    android:textColor="#8CFFFFFF"
+                    android:textSize="12sp"
+                    android:fontFamily="@font/outfit"
+                    android:fontVariationSettings="'wght' 500"
+                    android:letterSpacing="0.22"
+                    android:textAllCaps="true" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:baselineAligned="true">
+
+                    <io.github.customhome.launcher.ui.TabularClock
+                        android:id="@+id/clock"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="#FFFFFFFF"
+                        android:textSize="46sp"
+                        android:fontFamily="@font/outfit"
+                        android:fontVariationSettings="'wght' 300"
+                        android:letterSpacing="-0.04"
+                        android:includeFontPadding="false" />
+
+                    <TextClock
+                        android:id="@+id/ampm"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_gravity="bottom"
+                        android:layout_marginBottom="8dp"
+                        android:format12Hour="a"
+                        android:format24Hour=""
+                        android:textColor="#B3FFFFFF"
+                        android:textSize="15sp"
+                        android:fontFamily="@font/outfit"
+                        android:fontVariationSettings="'wght' 500"
+                        android:letterSpacing="0.08"
+                        android:textAllCaps="true" />
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="bottom"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="4dp"
+                        android:layout_marginBottom="7dp"
+                        android:background="#33FFFFFF" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom"
+                        android:layout_marginBottom="6dp"
+                        android:orientation="vertical">
+                        <!-- Weather ("☀️ 22° · Casablanca"), shown once it has loaded. -->
+                        <TextView
+                            android:id="@+id/weather"
+                            android:shadowColor="#B3000000"
+                            android:shadowRadius="8"
+                            android:shadowDy="1"
+                            android:gravity="left"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="1dp"
+                            android:paddingStart="6dp"
+                            android:paddingEnd="8dp"
+                            android:paddingTop="3dp"
+                            android:paddingBottom="3dp"
+                            android:background="@drawable/weather_bg"
+                            android:focusable="true"
+                            android:clickable="true"
+                            android:singleLine="true"
+                            android:ellipsize="end"
+                            android:textColor="#E6FFFFFF"
+                            android:textSize="14sp"
+                            android:fontFamily="@font/outfit"
+                            android:fontVariationSettings="'wght' 400"
+                            android:letterSpacing="0.02"
+                            android:includeFontPadding="false"
+                            android:visibility="gone" />
+
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+
+                            <TextClock
+                                android:id="@+id/date"
+                                android:shadowColor="#B3000000"
+                                android:shadowRadius="8"
+                                android:shadowDy="1"
+                                android:gravity="left"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:singleLine="true"
+                                android:ellipsize="end"
+                                android:format12Hour="@string/date_format"
+                                android:format24Hour="@string/date_format"
+                                android:paddingStart="6dp"
+                                android:textColor="#A6FFFFFF"
+                                android:textSize="11sp"
+                                android:fontFamily="@font/outfit"
+                                android:fontVariationSettings="'wght' 400"
+                                android:letterSpacing="0.12"
+                                android:textAllCaps="true" />
+
+                            <!-- Next waste pickup after the date: the bin (its colour says which) and when. -->
+                            <TextView
+                                android:id="@+id/wasteSep"
+                                android:shadowColor="#B3000000"
+                                android:shadowRadius="8"
+                                android:shadowDy="1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:text="·"
+                                android:textColor="#A6FFFFFF"
+                                android:textSize="11sp"
+                                android:visibility="gone" />
+
+                            <TextView
+                                android:id="@+id/waste"
+                                android:shadowColor="#B3000000"
+                                android:shadowRadius="8"
+                                android:shadowDy="1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="2dp"
+                                android:paddingStart="4dp"
+                                android:paddingEnd="6dp"
+                                android:paddingTop="2dp"
+                                android:paddingBottom="2dp"
+                                android:drawablePadding="5dp"
+                                android:gravity="center_vertical"
+                                android:background="@drawable/weather_bg"
+                                android:focusable="true"
+                                android:clickable="true"
+                                android:singleLine="true"
+                                android:textColor="#A6FFFFFF"
+                                android:textSize="11sp"
+                                android:fontFamily="@font/outfit"
+                                android:letterSpacing="0.12"
+                                android:textAllCaps="true"
+                                android:visibility="gone" />
+
+                            <!-- Home Assistant after that (homeassistant.json "pill"): a few values, OK opens the card. -->
+                            <TextView
+                                android:id="@+id/haSep"
+                                android:shadowColor="#B3000000"
+                                android:shadowRadius="8"
+                                android:shadowDy="1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:text="·"
+                                android:textColor="#A6FFFFFF"
+                                android:textSize="11sp"
+                                android:visibility="gone" />
+
+                            <TextView
+                                android:id="@+id/ha"
+                                android:shadowColor="#B3000000"
+                                android:shadowRadius="8"
+                                android:shadowDy="1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="2dp"
+                                android:paddingStart="4dp"
+                                android:paddingEnd="6dp"
+                                android:paddingTop="2dp"
+                                android:paddingBottom="2dp"
+                                android:drawablePadding="5dp"
+                                android:gravity="center_vertical"
+                                android:background="@drawable/weather_bg"
+                                android:focusable="true"
+                                android:clickable="true"
+                                android:singleLine="true"
+                                android:ellipsize="end"
+                                android:maxWidth="420dp"
+                                android:textColor="#A6FFFFFF"
+                                android:textSize="11sp"
+                                android:fontFamily="@font/outfit"
+                                android:letterSpacing="0.12"
+                                android:textAllCaps="true"
+                                android:visibility="gone" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                </LinearLayout>
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:id="@+id/topButtons"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentTop="true"
+                android:orientation="horizontal">
+
+                <!-- Small round icon buttons in the corner; Wi-Fi shows no network name. -->
+                <TextView
+                    android:id="@+id/btnWifi"
+                    style="@style/TopIconButton"
+                    android:contentDescription="@string/wifi"
+                    android:drawableStart="@drawable/ic_wifi"
+                    android:nextFocusDown="@+id/grid" />
+
+                <TextView
+                    android:id="@+id/btnInputs"
+                    style="@style/TopIconButton"
+                    android:contentDescription="@string/inputs"
+                    android:drawableStart="@drawable/ic_input"
+                    android:nextFocusDown="@+id/grid" />
+
+                <TextView
+                    android:id="@+id/btnPhoto"
+                    style="@style/TopIconButton"
+                    android:contentDescription="@string/photo"
+                    android:drawableStart="@drawable/ic_landscape"
+                    android:nextFocusDown="@+id/grid" />
+
+                <TextView
+                    android:id="@+id/btnSettings"
+                    style="@style/TopIconButton"
+                    android:contentDescription="@string/settings"
+                    android:drawableStart="@drawable/ic_settings"
+                    android:nextFocusDown="@+id/grid" />
+            </LinearLayout>
+
+            <!-- Where today's photo was taken, and who took it, under the buttons. -->
+            <LinearLayout
+                android:id="@+id/photoCaption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/topButtons"
+                android:layout_alignParentEnd="true"
+                android:layout_marginTop="14dp"
+                android:layout_marginEnd="6dp"
+                android:gravity="right"
+                android:orientation="vertical"
+                android:alpha="0">
+
+                <TextView
+                    android:id="@+id/photoTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxWidth="420dp"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:gravity="right"
+                    android:textColor="#E6FFFFFF"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/outfit"
+                    android:fontVariationSettings="'wght' 500" />
+
+                <TextView
+                    android:id="@+id/photoCredit"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:maxWidth="420dp"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:gravity="right"
+                    android:textColor="#80FFFFFF"
+                    android:textSize="10sp"
+                    android:fontFamily="@font/outfit"
+                    android:fontVariationSettings="'wght' 400" />
+            </LinearLayout>
+        </RelativeLayout>
+
+        <!-- The wrapper clips at the grid's edge; the grid itself must not clip so scaled tiles can overflow their cells. -->
+        <FrameLayout
+            android:layout_width="@dimen/apps_width"
+            android:layout_gravity="center_horizontal"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="10dp">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/grid"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingTop="10dp"
+                android:paddingBottom="40dp"
+                android:clipToPadding="false"
+                android:clipChildren="false"
+                android:overScrollMode="never"
+                android:scrollbars="none"
+                android:descendantFocusability="afterDescendants" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- The single floating glass highlight that springs between tiles. -->
+    <io.github.customhome.launcher.ui.GlassView
+        android:id="@+id/glass"
+        android:layout_width="10dp"
+        android:layout_height="10dp"
+        android:alpha="0"
+        android:importantForAccessibility="no" />
+
+    <!-- A small non-modal move hint: the launcher remains visible and the tile moves underneath it. -->
+    <TextView
+        android:id="@+id/reorderHint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="18dp"
+        android:background="@drawable/glass_panel"
+        android:paddingStart="20dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="10dp"
+        android:text="@string/reorder_hint"
+        android:textColor="#E6FFFFFF"
+        android:textSize="13sp"
+        android:fontFamily="@font/outfit"
+        android:fontVariationSettings="'wght' 400"
+        android:letterSpacing="0.03"
+        android:visibility="gone" />
+</FrameLayout>

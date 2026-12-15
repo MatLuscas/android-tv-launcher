@@ -1,0 +1,80 @@
+{
+  "url": "http://192.168.1.20:8123",
+  "token": "Langlebiges Zugriffstoken: Home Assistant → Profil → Sicherheit → Token erstellen",
+  "alerts": [
+    {
+      "entity": "binary_sensor.balkontuer",
+      "text": "Balkontür offen"
+    },
+    {
+      "entity": "sensor.trockner",
+      "when": "running",
+      "text": "Trockner fertig um {sensor.trockner_endzeit}"
+    },
+    {
+      "entity": "binary_sensor.trockner_fertig",
+      "text": "Trockner fertig",
+      "notify": true
+    },
+    {
+      "entity": "sensor.robi_nachricht",
+      "contains": "Wasser",
+      "recent_min": 1440,
+      "text": "Saugroboter: Wasser auffüllen",
+      "notify": true,
+      "until": {
+        "entity": "vacuum.robi",
+        "state": "cleaning"
+      }
+    },
+    {
+      "entity": "sensor.robi_fehler",
+      "above": 0,
+      "text": "Robi braucht Hilfe",
+      "notify": true
+    },
+    {
+      "entity": "binary_sensor.trockner_tank",
+      "text": "Trockner: Wassertank voll"
+    },
+    {
+      "entity": "sensor.schlafzimmer_feuchte",
+      "above": 65,
+      "text": "Schlafzimmer lüften ({value})"
+    }
+  ],
+  "buttons": [
+    {
+      "entity": "scene.film",
+      "name": "Fernsehen"
+    },
+    {
+      "entity": "scene.alles_aus",
+      "name": "Alles aus"
+    },
+    {
+      "entity": "light.stehlampe",
+      "name": "Stehlampe"
+    }
+  ],
+  "vacuum": {
+    "entity": "vacuum.robi",
+    "name": "Robi",
+    "message": "sensor.robi_nachricht"
+  },
+  "music_only_home": ["person.alex"],
+  "media": {
+    "play": "scene.film",
+    "pause": "scene.film_pause",
+    "stop": "",
+    "only_when_dark": true
+  },
+  "tv_off": {
+    "turn_on": [
+      "light.bett_links",
+      "light.bett_rechts"
+    ],
+    "from_hour": 20,
+    "until_hour": 5
+  }
+}

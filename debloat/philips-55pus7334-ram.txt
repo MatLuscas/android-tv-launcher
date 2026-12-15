@@ -1,0 +1,12 @@
+# Philips background services we do not use, disabled to free about 160 MB of RAM on this 2 GB TV
+# (apps were being killed for LOW_MEMORY and cold-started in 2-3 s). Undo: tools/restore.sh <this file>
+org.droidtv.tv.frameworklogger   # Philips usage logging (telemetry)
+org.droidtv.nettvregistration    # Philips device registration
+org.droidtv.nettvbrowser         # Philips web browser (its tile was already hidden)
+com.phorus.playfi.tv             # Play-Fi multiroom speakers (tile already hidden)
+org.droidtv.eum                  # e-manual "Wie Sie..." (tile already hidden)
+org.droidtv.dlna                 # DLNA renderer; iPhones use AirPlay, Android phones Chromecast/Google
+org.droidtv.fastip               # Philips "FAST" internet channels with ads, promo pages and advertising ID
+org.droidtv.ambiair              # AmbiAir: setup and control of Philips' wireless Ambilight accessory
+com.phorus.playfi.softap         # Play-Fi hotspot for setting up Play-Fi speakers
+org.droidtv.ci                   # CI+ slot for pay-TV modules (HD+, Sky); no module in this TV

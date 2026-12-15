@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A robot vacuum from above (the robot vacuum card): white body, dark laser tower with a green light, bumper line. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp" android:height="32dp"
+    android:viewportWidth="96" android:viewportHeight="96">
+    <path android:fillColor="#EBFFFFFF"
+        android:pathData="M48,4a44,44 0,1 1,0 88a44,44 0,1 1,0 -88z" />
+    <path android:fillColor="#FF2B2B2E"
+        android:pathData="M48,24a12,12 0,1 1,0 24a12,12 0,1 1,0 -24z" />
+    <path android:fillColor="#FF5EC27A"
+        android:pathData="M48,32a4,4 0,1 1,0 8a4,4 0,1 1,0 -8z" />
+    <path android:strokeColor="#FFC9C9CC" android:strokeWidth="3" android:fillColor="#00000000"
+        android:pathData="M18,62 Q48,76 78,62" />
+</vector>

@@ -1,0 +1,28 @@
+# Philips 55PUS7334/12, TPM191E, board PH9M_EA_5599, Android TV 12 (API 31), STT2.230526.001
+# Stock launcher: com.google.android.tvlauncher   Live TV: org.droidtv.playtv
+# Undo: TV_HOST=<ip> tools/restore.sh debloat/philips-55pus7334.txt com.google.android.tvlauncher
+# Batch 1: TP Vision / Google telemetry
+org.droidtv.candeebug                     # "DAC" analytics uploader
+org.droidtv.gel                           # metrics collector sharing candeebug's process
+org.droidtv.usagelogger                   # Philips usage and device logging
+com.google.android.feedback               # Market Feedback Agent
+com.google.android.partnersetup           # partner referrer / attribution
+# Batch 2: Philips promos, retail demo, app gallery
+org.droidtv.nettvrecommender              # "Top Picks" content promotion row
+org.droidtv.recommendation                # its headless backend
+org.droidtv.nettv.market                  # "Philips TV Collection" app storefront
+org.droidtv.demome                        # retail demo mode
+org.droidtv.sticker                       # retail e-sticker / banner
+# Batch 3: apps and features not everyone needs: check before using the list
+com.google.android.katniss                # Google Assistant / voice search (mic button stops working)
+com.google.android.apps.mediashell        # Chromecast built-in (may re-enable itself on Philips, see 50pus8517 quirk 4)
+org.droidtv.amazonalexa                   # Alexa bridge
+com.smartdevice.tv.aircast                # Coocaa AirCast (AirPlay/DLNA receiver, ships Sensors Data analytics SDK)
+com.imdbtv.livingroom                     # Freevee
+com.google.android.videos                 # Google Play Movies & TV
+com.google.android.youtube.tvmusic        # YouTube Music
+com.google.android.play.games             # Play Games
+com.google.android.onetimeinitializer     # runs once at first setup
+com.google.android.syncadapters.calendar  # calendar sync, no calendar app on a TV
+# Batch 4: only AFTER the replacement launcher owns HOME (tvlauncher is disabled by build-and-install.sh)
+com.google.android.tvrecommendations      # Android TV recommendation rows / notification panel

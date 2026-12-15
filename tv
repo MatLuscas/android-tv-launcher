@@ -1,0 +1,6 @@
+#!/bin/bash
+# Run one shell command on the TV: ./tv '<command>'   (the TV's IP: TV_HOST, or the git-ignored file .tv_host)
+D="$(cd "$(dirname "$0")" && pwd)"
+[ -n "$TV_HOST" ] || TV_HOST=$(cat "$D/.tv_host" 2>/dev/null)
+export TV_HOST
+exec "$D/tools/venv/bin/python" -I "$D/tools/tv.py" "$@"

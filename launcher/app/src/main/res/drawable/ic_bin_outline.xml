@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Light outline over ic_bin_fill, so a black bin still reads on a dark background; with two lid grooves. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:strokeColor="#8CFFFFFF" android:strokeWidth="0.9" android:pathData="M3.6,4.6h16.8a0.6,0.6 0,0 1,0.6 0.6v1.6a0.6,0.6 0,0 1,-0.6 0.6H3.6a0.6,0.6 0,0 1,-0.6 -0.6V5.2a0.6,0.6 0,0 1,0.6 -0.6z" />
+    <path android:strokeColor="#8CFFFFFF" android:strokeWidth="0.9" android:pathData="M5,8.2h14l-1.15,11.6a1.2,1.2 0,0 1,-1.2 1.1H7.35a1.2,1.2 0,0 1,-1.2 -1.1z" />
+    <path android:strokeColor="#40000000" android:strokeWidth="0.9" android:strokeLineCap="round" android:pathData="M9.5,11v6.5M14.5,11v6.5" />
+</vector>
