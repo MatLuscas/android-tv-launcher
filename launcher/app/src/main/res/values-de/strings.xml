@@ -98,6 +98,34 @@
     <!-- The robot vacuum card above the now playing card (homeassistant.json "vacuum"). -->
     <string name="vac_locating">%1$s orientiert sich</string>
     <string name="vac_code">Fehler %1$d</string>
+    <!-- Its error codes in words ("code|text"), from the Xiaomi Home plugin of the JONR P20 Pro. -->
+    <string-array name="vac_errors">
+        <item>4001|Staubbehälter fehlt</item>
+        <item>4003|Hauptbürste verheddert</item>
+        <item>4004|Seitenbürste verheddert</item>
+        <item>4005|Antriebsrad blockiert</item>
+        <item>4006|Absturzsensor verschmutzt</item>
+        <item>4007|Lasersensor verdeckt</item>
+        <item>4008|Lasersensor blockiert</item>
+        <item>4009|Antriebsrad rutscht durch</item>
+        <item>4011|Laserabdeckung klemmt</item>
+        <item>4012|Steckt fest</item>
+        <item>4013|Stoßsensor klemmt</item>
+        <item>4014|Hängt in der Luft</item>
+        <item>4016|Steht schief</item>
+        <item>4017|Start in Sperrzone nicht möglich</item>
+        <item>4018|Start auf Teppich nicht möglich</item>
+        <item>4020|Mopphalter verheddert</item>
+        <item>4021|Mopphalter fehlt</item>
+        <item>4501|Staubbeutel fehlt</item>
+        <item>4502|Frischwassertank leer oder fehlt</item>
+        <item>4503|Schmutzwassertank voll oder fehlt</item>
+        <item>4506|Wischpad-Fach voll oder fehlt</item>
+        <item>4507|Wischpad-Fach voll oder fehlt</item>
+        <item>4901|Wasser nachfüllen fehlgeschlagen</item>
+        <item>4902|Abpumpen fehlgeschlagen</item>
+        <item>4903|Reinigungsmittel leer</item>
+    </string-array>
     <string name="vac_cleaning">%1$s saugt</string>
     <string name="vac_paused">%1$s pausiert</string>
     <string name="vac_returning">%1$s fährt zurück</string>

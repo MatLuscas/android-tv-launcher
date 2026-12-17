@@ -98,6 +98,34 @@
     <!-- The robot vacuum card above the now playing card (homeassistant.json "vacuum"). -->
     <string name="vac_locating">%1$s is finding its way</string>
     <string name="vac_code">Error %1$d</string>
+    <!-- Its error codes in words ("code|text"), from the Xiaomi Home plugin of the JONR P20 Pro. -->
+    <string-array name="vac_errors">
+        <item>4001|Dust box missing</item>
+        <item>4003|Roller brush entangled</item>
+        <item>4004|Side brush entangled</item>
+        <item>4005|Drive wheel blocked</item>
+        <item>4006|Drop sensor dirty</item>
+        <item>4007|Laser sensor obstructed</item>
+        <item>4008|Laser sensor blocked</item>
+        <item>4009|Drive wheel slipping</item>
+        <item>4011|Laser cover jammed</item>
+        <item>4012|Stuck</item>
+        <item>4013|Bumper jammed</item>
+        <item>4014|Off the ground</item>
+        <item>4016|Tilted</item>
+        <item>4017|Can’t start in a restricted zone</item>
+        <item>4018|Can’t start on carpet</item>
+        <item>4020|Mop holder entangled</item>
+        <item>4021|Mop holder missing</item>
+        <item>4501|Dust bag missing</item>
+        <item>4502|Clean water tank empty or missing</item>
+        <item>4503|Dirty water tank full or missing</item>
+        <item>4506|Mop tray full or missing</item>
+        <item>4507|Mop tray full or missing</item>
+        <item>4901|Refilling water failed</item>
+        <item>4902|Draining water failed</item>
+        <item>4903|Cleaning solution empty</item>
+    </string-array>
     <string name="vac_cleaning">%1$s is cleaning</string>
     <string name="vac_paused">%1$s is paused</string>
     <string name="vac_returning">%1$s is going home</string>

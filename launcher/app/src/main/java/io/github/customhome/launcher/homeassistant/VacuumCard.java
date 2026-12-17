@@ -136,9 +136,9 @@ public final class VacuumCard extends LinearLayout {
     private String infoLine(HomeAssistant.Vacuum v) {
         Context ctx = getContext();
         if (v.needsHelp()) {
-            // "Antriebsrad blockiert" from its app, without its own name in front; else the bare code.
+            // "Antriebsrad blockiert" from its app, without its own name in front; else what its code means.
             String p = v.problem.replaceFirst("^" + java.util.regex.Pattern.quote(v.name) + ":\\s*", "");
-            return !p.isEmpty() ? p : v.error != 0 ? ctx.getString(R.string.vac_code, v.error) : "";
+            return !p.isEmpty() ? p : v.error != 0 ? errorText(ctx, v.error) : "";
         }
         StringBuilder b = new StringBuilder();
         boolean working = v.state.equals("cleaning") || v.state.equals("paused") || v.locating();
@@ -152,6 +152,19 @@ public final class VacuumCard extends LinearLayout {
         }
         if (!working && v.battery >= 0) b.append(ctx.getString(R.string.vac_battery, v.battery));
         return b.toString();
+    }
+
+    /** "Steckt fest" for 4012; "Fehler 1234" for a code the list doesn't have. */
+    private static String errorText(Context ctx, int code) {
+        String text = textFor(code, ctx.getResources().getStringArray(R.array.vac_errors));
+        return text.isEmpty() ? ctx.getString(R.string.vac_code, code) : text;
+    }
+
+    /** The text of a code in a list of "code|text", empty when it isn't there. */
+    static String textFor(int code, String[] list) {
+        String key = code + "|";
+        for (String entry : list) if (entry.startsWith(key)) return entry.substring(key.length());
+        return "";
     }
 
     private void set(LinearLayout b, int icon, int label, String service) {
